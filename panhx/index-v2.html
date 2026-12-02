@@ -670,6 +670,107 @@
 
         .hand { cursor: pointer; }
 
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            pointer-events: none;
+        }
+
+        .lightbox.is-open { pointer-events: auto; }
+
+        .lightbox-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(8, 20, 28, .5);
+            opacity: 0;
+            transition: opacity .25s ease;
+        }
+
+        .lightbox.is-open .lightbox-backdrop { opacity: 1; }
+
+        .lightbox-img {
+            position: fixed;
+            z-index: 1;
+            border-radius: 10px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+            object-fit: cover;
+            cursor: zoom-out;
+            opacity: 0;
+            transform: scale(.92);
+            transition: opacity .2s ease, transform .2s ease;
+        }
+
+        .lightbox.is-open .lightbox-img {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .lightbox-caption,
+        .lightbox-close,
+        .lightbox-nav {
+            opacity: 0;
+            transition: opacity .2s ease;
+        }
+
+        .lightbox.is-open .lightbox-caption,
+        .lightbox.is-open .lightbox-close,
+        .lightbox.is-open .lightbox-nav {
+            opacity: 1;
+        }
+
+        .lightbox-caption {
+            position: fixed;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            z-index: 2;
+            margin: 0;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(255, 253, 248, .92);
+            color: var(--ink);
+            font-family: var(--serif);
+            font-size: .9rem;
+            letter-spacing: .06em;
+            white-space: nowrap;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 18px;
+            right: 22px;
+            z-index: 2;
+            width: 44px;
+            height: 44px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(8, 20, 28, .5);
+            color: #fff;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .lightbox-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            width: 48px;
+            height: 48px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(8, 20, 28, .5);
+            color: #fff;
+            font-size: 1.8rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .lightbox-prev { left: 16px; }
+        .lightbox-next { right: 16px; }
+
         @media (max-width: 860px) {
             .nav { display: none; }
         }
@@ -801,6 +902,15 @@
         </div>
     </div>
 
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+        <button class="lightbox-close" type="button" aria-label="关闭">×</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="上一张">‹</button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="下一张">›</button>
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+
     <script src="./memories.js"></script>
     <script src="./Love_files/love.js"></script>
     <script>
@@ -862,7 +972,7 @@
             const highlightYear = () => {
                 let current = yearGroupEls[0];
                 yearGroupEls.forEach((g) => {
-                    if (g.getBoundingClientRect().top <= 140) current = g;
+                    if (g.getBoundingClientRect().top <= 160) current = g;
                 });
                 if (!current) return;
                 yearNavButtons.forEach((btn) => {
@@ -1092,6 +1202,87 @@
             });
             document.addEventListener('keydown', (event) => {
                 if (event.key === 'Escape' && modal.classList.contains('is-open')) closeTree();
+            });
+
+            // 灯箱：点击拍立得照片在原位放大，支持上/下一张
+            const lightbox = $('#lightbox');
+            const lightboxImg = $('#lightboxImg');
+            const lightboxCaption = $('#lightboxCaption');
+            const lightboxCloseBtn = $('.lightbox-close');
+            const lightboxPrev = $('#lightboxPrev');
+            const lightboxNext = $('#lightboxNext');
+            const lightboxBackdrop = $('#lightboxBackdrop');
+
+            const allPhotos = (window.MEMORIES || []).flatMap((m) =>
+                m.photos.map((p) => ({ src: p.src, note: p.note }))
+            );
+
+            let lightboxIndex = 0;
+
+            const placeLightbox = (nw, nh) => {
+                let w = Math.min(760, window.innerWidth * 0.84);
+                let h = w * (nh / nw);
+                const maxH = window.innerHeight * 0.7;
+                if (h > maxH) {
+                    h = maxH;
+                    w = h * (nw / nh);
+                }
+                lightboxImg.style.width = w + 'px';
+                lightboxImg.style.height = h + 'px';
+                lightboxImg.style.left = ((window.innerWidth - w) / 2) + 'px';
+                lightboxImg.style.top = ((window.innerHeight - h) / 2) + 'px';
+            };
+
+            const renderLightboxPhoto = (reposition) => {
+                const photo = allPhotos[lightboxIndex];
+                lightboxImg.src = photo.src;
+                lightboxImg.alt = photo.note || '';
+                lightboxCaption.textContent = photo.note || '';
+                if (reposition) {
+                    lightboxImg.onload = () => placeLightbox(lightboxImg.naturalWidth, lightboxImg.naturalHeight);
+                }
+            };
+
+            const openLightbox = (index, nw, nh) => {
+                lightboxIndex = index;
+                lightboxImg.onload = null;
+                renderLightboxPhoto(false);
+                placeLightbox(nw, nh);
+                lightbox.classList.add('is-open');
+                lightbox.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeLightbox = () => {
+                lightbox.classList.remove('is-open');
+                lightbox.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                lightboxImg.src = '';
+            };
+
+            const stepLightbox = (delta) => {
+                lightboxIndex = (lightboxIndex + delta + allPhotos.length) % allPhotos.length;
+                renderLightboxPhoto(true);
+            };
+
+            $('#timeline').addEventListener('click', (event) => {
+                const img = event.target.closest('.polaroid img');
+                if (!img) return;
+                const src = img.getAttribute('src');
+                const index = Math.max(0, allPhotos.findIndex((p) => p.src === src));
+                openLightbox(index, img.naturalWidth || 1200, img.naturalHeight || 800);
+            });
+
+            lightboxCloseBtn.addEventListener('click', closeLightbox);
+            lightboxBackdrop.addEventListener('click', closeLightbox);
+            lightboxImg.addEventListener('click', closeLightbox);
+            lightboxPrev.addEventListener('click', () => stepLightbox(-1));
+            lightboxNext.addEventListener('click', () => stepLightbox(1));
+            document.addEventListener('keydown', (event) => {
+                if (!lightbox.classList.contains('is-open')) return;
+                if (event.key === 'Escape') closeLightbox();
+                else if (event.key === 'ArrowLeft') stepLightbox(-1);
+                else if (event.key === 'ArrowRight') stepLightbox(1);
             });
         })();
     </script>
