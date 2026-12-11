@@ -7,7 +7,7 @@
     <meta name="description" content="世界很大，遇见你真好。">
     <title>L &amp; P · 遇见你真好</title>
     <link rel="icon" type="image/svg+xml" href="./心.svg">
-    <link rel="preload" as="image" href="./Love_files/bg.png">
+    <link rel="preload" as="image" href="./Love_files/bg.jpg">
     <style>
         :root {
             --paper: #f7f1e8;
@@ -147,7 +147,7 @@
             position: absolute;
             inset: -3%;
             z-index: -2;
-            background: url("./Love_files/bg.png") center / cover no-repeat;
+            background: url("./Love_files/bg.jpg") center / cover no-repeat;
             animation: kenburns 20s ease-in-out infinite alternate;
         }
 
@@ -156,7 +156,7 @@
             position: absolute;
             inset: 0;
             z-index: -1;
-            background: linear-gradient(180deg, rgba(9, 27, 39, .48), rgba(9, 27, 39, .12) 45%, rgba(9, 27, 39, .74));
+            background: linear-gradient(180deg, rgba(9, 27, 39, .62), rgba(9, 27, 39, .42) 55%, rgba(9, 27, 39, .82));
         }
 
         @keyframes kenburns {
@@ -174,7 +174,8 @@
             font-size: .72rem;
             letter-spacing: .38em;
             text-transform: uppercase;
-            opacity: .82;
+            opacity: .85;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, .5);
         }
 
         .hero h1 {
@@ -184,7 +185,7 @@
             font-weight: 500;
             line-height: 1.14;
             letter-spacing: .08em;
-            text-shadow: 0 12px 38px rgba(0, 0, 0, .28);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, .4), 0 14px 44px rgba(0, 0, 0, .45);
         }
 
         .hero-lead {
@@ -192,7 +193,8 @@
             margin: 0 auto;
             font-family: var(--serif);
             font-size: clamp(1rem, 1.8vw, 1.22rem);
-            opacity: .92;
+            opacity: .95;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, .45);
         }
 
         .hero-actions {
@@ -226,12 +228,13 @@
         }
 
         .btn-ghost {
-            border-color: rgba(255, 255, 255, .6);
+            border-color: rgba(255, 255, 255, .78);
             color: #fff;
-            background: rgba(255, 255, 255, .08);
+            background: rgba(9, 27, 39, .32);
+            backdrop-filter: blur(4px);
         }
 
-        .btn-ghost:hover { background: rgba(255, 255, 255, .18); }
+        .btn-ghost:hover { background: rgba(9, 27, 39, .52); }
 
         .hero-meta {
             position: absolute;
@@ -242,9 +245,9 @@
             align-items: center;
             gap: 12px;
             padding: 8px 18px;
-            border: 1px solid rgba(255, 255, 255, .3);
+            border: 1px solid rgba(255, 255, 255, .4);
             border-radius: 999px;
-            background: rgba(9, 27, 39, .24);
+            background: rgba(9, 27, 39, .42);
             backdrop-filter: blur(8px);
             font-size: .8rem;
             white-space: nowrap;
@@ -816,7 +819,7 @@
     <main>
         <section class="hero">
             <div class="hero-inner">
-                <p class="eyebrow">2018 · 06 · 29</p>
+                <p class="eyebrow">2018 · 07 · 29</p>
                 <h1>世界很大，遇见你真好</h1>
                 <p class="hero-lead">爱情最好的样子，不是你有多优秀，我有多美好，而是我们正合适。</p>
                 <div class="hero-actions">
@@ -1205,7 +1208,7 @@
                     treeLayer.height = height;
                     treeLayer.getContext('2d').drawImage(canvas, 0, 0);
 
-                    hint.textContent = '海虾，情人节快乐！';
+                    hint.textContent = '老婆，我爱你！';
 
                     let frames = 0;
                     while (runId === treeRunId && frames < 1800) {
