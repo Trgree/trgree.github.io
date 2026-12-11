@@ -243,8 +243,7 @@ window.MEMORIES = [
         title: '提亲',
         text: '2021 年 6 月 13 日，正式提亲。你抱着花，身后是红气球和囍字。两家人的关系从这一天起，一步步走向一个新的家。',
         photos: [
-            { src: './Love_files/memories/2021_tiqin_01.jpg', note: '抱着花束' },
-            { src: './Love_files/memories/2021_tiqin_02.jpg', note: '红气球与囍字' }
+            { src: './Love_files/memories/2021_tiqin_02.jpg', note: '抱着花束' }
         ]
     },
     {
