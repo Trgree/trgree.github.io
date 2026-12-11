@@ -518,7 +518,10 @@
             object-fit: cover;
             border-radius: 2px;
             background: var(--paper-deep);
+            transition: opacity .45s ease;
         }
+
+        .polaroid img[data-src] { opacity: 0; }
 
         .polaroid figcaption {
             padding-top: 10px;
@@ -952,13 +955,17 @@
 
             // 回忆数据在 ./memories.js（window.MEMORIES），单独维护
 
+            const PLACEHOLDER = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
+            const thumbSrc = (src) => src.replace('/Love_files/memories/', '/Love_files/memories/thumbs/');
+
             const memoryHTML = (m) => `
                 <article class="memory reveal">
                     <div class="memory-date">${m.date}</div>
                     <div class="memory-body">
                         <div class="memory-photos">${m.photos.map((p) => `
                             <figure class="polaroid">
-                                <img src="${p.src}" alt="${p.note}" loading="lazy">
+                                <img src="${PLACEHOLDER}" data-src="${thumbSrc(p.src)}" data-full="${p.src}"
+                                     alt="${p.note}" loading="lazy" decoding="async">
                                 <figcaption>${p.note}</figcaption>
                             </figure>`).join('')}
                         </div>
@@ -988,6 +995,33 @@
                     <div class="year-line">${yearGroups.get(y).map(memoryHTML).join('')}</div>
                 </div>
             `).join('');
+
+            // 列表图只加载缩略图，且进入视口附近才发请求
+            const loadPhoto = (img) => {
+                if (!img.dataset.src) return;
+                img.addEventListener('error', () => {
+                    if (img.dataset.full && !img.dataset.fallback) {
+                        img.dataset.fallback = '1';
+                        img.src = img.dataset.full;
+                    }
+                }, { once: true });
+                img.src = img.dataset.src;
+                delete img.dataset.src;
+            };
+
+            const lazyPhotos = $$('#timeline .polaroid img');
+            if ('IntersectionObserver' in window) {
+                const photoObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        loadPhoto(entry.target);
+                        photoObserver.unobserve(entry.target);
+                    });
+                }, { root: null, rootMargin: '700px 0px', threshold: .01 });
+                lazyPhotos.forEach((img) => photoObserver.observe(img));
+            } else {
+                lazyPhotos.forEach(loadPhoto);
+            }
 
             // 年份导航：点击跳转 + 滚动高亮
             const yearNavButtons = $$('.year-nav button');
@@ -1320,8 +1354,8 @@
             $('#timeline').addEventListener('click', (event) => {
                 const img = event.target.closest('.polaroid img');
                 if (!img) return;
-                const src = img.getAttribute('src');
-                const index = Math.max(0, allPhotos.findIndex((p) => p.src === src));
+                const fullSrc = img.dataset.full || img.getAttribute('src');
+                const index = Math.max(0, allPhotos.findIndex((p) => p.src === fullSrc));
                 openLightbox(index, img.naturalWidth || 1200, img.naturalHeight || 800);
             });
 

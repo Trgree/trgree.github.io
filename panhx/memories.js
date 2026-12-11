@@ -12,6 +12,10 @@
 //   photos 照片数组，1~8 张
 //     src  照片路径（照片放在 Love_files/memories/ 下，写 './Love_files/memories/xxx.jpg'）
 //     note 照片下方的小字备注
+//
+// 新增或修改 Love_files/memories/*.jpg 后，请运行 panhx/generate_thumbnails.sh
+// 生成同名缩略图到 Love_files/memories/thumbs/（长边 480px / JPEG q68，整张等比缩小不裁剪）。
+// 页面列表只加载缩略图，灯箱使用这里的原图。
 // ============================================================
 window.MEMORIES = [
     {
@@ -65,22 +69,21 @@ window.MEMORIES = [
         photos: [
             { src: './Love_files/memories/2019_wenquan_01.jpg', note: '泡温泉' },
             { src: './Love_files/memories/2019_wenquan_02.jpg', note: '瀑布池里' },
-            { src: './Love_files/memories/2019_wenquan_03.jpg', note: '池边的我' },
-            { src: './Love_files/memories/2019_wenquan_04.jpg', note: '热气腾腾' }
+            { src: './Love_files/memories/2019_wenquan_03.jpg', note: '温泉合照' }
         ]
     },
-    {
-        year: '2019',
-        date: '03.31',
-        title: '绝望坡徒步',
-        text: '冲着"绝望坡"的名头去徒步，山路不好走，好在风景值得。你走得比我快，一路等我。',
-        photos: [
-            { src: './Love_files/memories/2019_juewangpo_01.jpg', note: '远山' },
-            { src: './Love_files/memories/2019_juewangpo_02.jpg', note: '山野' },
-            { src: './Love_files/memories/2019_juewangpo_03.jpg', note: '绝望坡路牌' },
-            { src: './Love_files/memories/2019_juewangpo_04.jpg', note: '山脊徒步' }
-        ]
-    },
+    // {
+    //     year: '2019',
+    //     date: '03.31',
+    //     title: '绝望坡徒步',
+    //     text: '冲着"绝望坡"的名头去徒步，山路不好走，好在风景值得。你走得比我快，一路等我。',
+    //     photos: [
+    //         { src: './Love_files/memories/2019_juewangpo_01.jpg', note: '远山' },
+    //         { src: './Love_files/memories/2019_juewangpo_02.jpg', note: '山野' },
+    //         { src: './Love_files/memories/2019_juewangpo_03.jpg', note: '绝望坡路牌' },
+    //         { src: './Love_files/memories/2019_juewangpo_04.jpg', note: '山脊徒步' }
+    //     ]
+    // },
     {
         year: '2019',
         date: '05.02',
@@ -109,12 +112,15 @@ window.MEMORIES = [
         year: '2019',
         date: '09.01',
         title: '彩云之南',
-        text: '第一次一起出远门，去了云南泸沽湖。坐猪槽船、在湖边的秋千上晃悠、给你编彩色的辫子，看草海和远山。天很蓝，湖很静，日子慢得像在度假。',
+        text: '第一次一起出远门，去了云南泸沽湖。坐猪槽船漂在湖面上，牵手走过林间的小路，再一起在草海边的长凳上坐着看远山。天很蓝，湖很静，日子慢得像在度假。',
         photos: [
-            { src: './Love_files/memories/2019_yunnan_01.jpg', note: '泸沽湖的猪槽船' },
-            { src: './Love_files/memories/2019_yunnan_02.jpg', note: '湖边的秋千' },
-            { src: './Love_files/memories/2019_yunnan_03.jpg', note: '给你编辫子' },
-            { src: './Love_files/memories/2019_yunnan_04.jpg', note: '草海与远山' }
+            { src: './Love_files/memories/2019_yunnan_01.jpg', note: '林间小路上的我们' },
+            { src: './Love_files/memories/2019_yunnan_02.jpg', note: '草海边的长凳' },
+            { src: './Love_files/memories/2019_yunnan_03.jpg', note: '泸沽湖的猪槽船' },
+            { src: './Love_files/memories/2019_yunnan_04.jpg', note: '坐在水中的石台上' },
+            { src: './Love_files/memories/2019_yunnan_05.jpg', note: '湖面上的倒影' },
+            { src: './Love_files/memories/2019_yunnan_06.jpg', note: '木栈道边' },
+            { src: './Love_files/memories/2019_yunnan_07.jpg', note: '古城水边的午后' }
         ]
     },
     {
@@ -123,7 +129,7 @@ window.MEMORIES = [
         title: '广州动物园',
         text: '去广州动物园看小熊猫、看天鹅，晚上顺路去珠江边看广州塔亮灯。',
         photos: [
-            { src: './Love_files/memories/2020_zoo_01.jpg', note: '花开' },
+            { src: './Love_files/memories/2020_zoo_01.jpg', note: '花丛前的我们' },
             { src: './Love_files/memories/2020_zoo_02.jpg', note: '小熊猫' },
             { src: './Love_files/memories/2020_zoo_03.jpg', note: '天鹅' },
             { src: './Love_files/memories/2020_zoo_04.jpg', note: '广州塔夜色' }
@@ -143,11 +149,11 @@ window.MEMORIES = [
         year: '2020',
         date: '10.01',
         title: '国庆回汕尾',
-        text: '国庆回汕尾老家，一桌子的海鲜，海边的傍晚，还有舞台前看热闹的人。',
+        text: '国庆回汕尾老家，一桌子的海鲜，海边并肩坐着比心，还有一起去挑的那对对戒。',
         photos: [
             { src: './Love_files/memories/2020_shanwei_gq_01.jpg', note: '海鲜大餐' },
             { src: './Love_files/memories/2020_shanwei_gq_02.jpg', note: '海边' },
-            { src: './Love_files/memories/2020_shanwei_gq_03.jpg', note: '舞台' },
+            { src: './Love_files/memories/2020_shanwei_gq_03.jpg', note: '沙滩上比心' },
             { src: './Love_files/memories/2020_shanwei_gq_04.jpg', note: '对戒' }
         ]
     },
@@ -181,12 +187,9 @@ window.MEMORIES = [
         title: '回家过年',
         text: '春节回汕尾老家，一大家子团团圆圆。团年饭、拜年、晚上放仙女棒，年味十足。',
         photos: [
-            { src: './Love_files/memories/2021_shanwei_ny_01.jpg', note: '老家门口' },
-            { src: './Love_files/memories/2021_shanwei_ny_02.jpg', note: '一大家子' },
-            { src: './Love_files/memories/2021_shanwei_ny_03.jpg', note: '团圆照' },
+            { src: './Love_files/memories/2021_shanwei_ny_01.jpg', note: '吹着海风' },
             { src: './Love_files/memories/2021_shanwei_ny_04.jpg', note: '团年饭' },
-            { src: './Love_files/memories/2021_shanwei_ny_05.jpg', note: '仙女棒' },
-            { src: './Love_files/memories/2021_shanwei_ny_06.jpg', note: '烟花的你' }
+            { src: './Love_files/memories/2021_shanwei_ny_05.jpg', note: '烟花的你' }
         ]
     },
     {
@@ -195,7 +198,6 @@ window.MEMORIES = [
         title: '摘草莓',
         text: '去草莓园摘草莓，蹲在田垄里挑最大最红的。自己摘的草莓，格外甜。',
         photos: [
-            { src: './Love_files/memories/2021_caomei_01.jpg', note: '摘到啦' },
             { src: './Love_files/memories/2021_caomei_02.jpg', note: '草莓田里' },
             { src: './Love_files/memories/2021_caomei_03.jpg', note: '满满一篮' }
         ]
@@ -204,10 +206,9 @@ window.MEMORIES = [
         year: '2021',
         date: '02.19',
         title: '欢乐港湾',
-        text: '傍晚的欢乐港湾，落日、摩天轮、海边的风。逛到天黑，一起吃甜品，一起看夜景。',
+        text: '傍晚的欢乐港湾，落日、摩天轮、海边的风。逛到天黑，一起看夜景。',
         photos: [
             { src: './Love_files/memories/2021_huanle_01.jpg', note: '落日码头' },
-            { src: './Love_files/memories/2021_huanle_02.jpg', note: '甜品' },
             { src: './Love_files/memories/2021_huanle_03.jpg', note: '夜色步道' },
             { src: './Love_files/memories/2021_huanle_04.jpg', note: '摩天轮下的我们' }
         ]
@@ -289,8 +290,8 @@ window.MEMORIES = [
         text: '在冰场上扶着海豚，一点一点往前挪。第一次滑冰，紧张又好笑。',
         photos: [
             { src: './Love_files/memories/2021_huabing_01.jpg', note: '小镇街景' },
-            { src: './Love_files/memories/2021_huabing_02.jpg', note: '溜冰场' },
-            { src: './Love_files/memories/2021_huabing_03.jpg', note: '冰雪世界' },
+            { src: './Love_files/memories/2021_huabing_02.jpg', note: '坐着滑雪' },
+            { src: './Love_files/memories/2021_huabing_03.jpg', note: '一起合影' },
             { src: './Love_files/memories/2021_huabing_04.jpg', note: '扶着海豚学滑冰' }
         ]
     },
@@ -312,7 +313,7 @@ window.MEMORIES = [
         title: '广州永庆坊',
         text: '春节去广州永庆坊，骑楼老街、红砖墙、荔枝湾的水。逛吃逛吃，年味满满。',
         photos: [
-            { src: './Love_files/memories/2022_yongqing_01.jpg', note: '骑楼老街' },
+            { src: './Love_files/memories/2022_yongqing_01.jpg', note: '福星高照前合影' },
             { src: './Love_files/memories/2022_yongqing_02.jpg', note: '红砖墙打卡' },
             { src: './Love_files/memories/2022_yongqing_03.jpg', note: '荔枝湾' },
             { src: './Love_files/memories/2022_yongqing_04.jpg', note: '晚餐' }
@@ -379,12 +380,12 @@ window.MEMORIES = [
         year: '2023',
         date: '07.01',
         title: '巽寮湾看海',
-        text: '带小楷第一次去巽寮湾。沙滩、海浪、游泳圈，小家伙坐在沙滩上玩得不肯走。',
+        text: '带小楷第一次去巽寮湾。游泳圈、沙滩、海浪，小家伙戴着墨镜坐在圈里不肯起来，爸爸背着他往海里走。',
         photos: [
-            { src: './Love_files/memories/2023_xunliao_01.jpg', note: '海景' },
-            { src: './Love_files/memories/2023_xunliao_02.jpg', note: '小楷的游泳圈' },
-            { src: './Love_files/memories/2023_xunliao_03.jpg', note: '沙滩' },
-            { src: './Love_files/memories/2023_xunliao_04.jpg', note: 'TOGETHER 地标' },
+            { src: './Love_files/memories/2023_xunliao_01.jpg', note: '圈里的小楷' },
+            { src: './Love_files/memories/2023_xunliao_02.jpg', note: '睡着的你' },
+            { src: './Love_files/memories/2023_xunliao_03.jpg', note: '海边的你' },
+            { src: './Love_files/memories/2023_xunliao_04.jpg', note: '爸爸背你踩水' },
             { src: './Love_files/memories/2023_xunliao_05.jpg', note: '回酒店啦' }
         ]
     },
@@ -392,11 +393,11 @@ window.MEMORIES = [
         year: '2023',
         date: '09.09',
         title: '再游香港',
-        text: '香港一日游，维港、AIA 摩天轮，还有海边的金色猩猩。走到腿酸，看到天黑。',
+        text: '香港一日游，街头的招牌、海边的金色猩猩，还有夜里亮起灯的维港。走到腿酸，看到天黑。',
         photos: [
             { src: './Love_files/memories/2023_hk_01.jpg', note: '香港街头' },
-            { src: './Love_files/memories/2023_hk_02.jpg', note: '维多利亚港' },
-            { src: './Love_files/memories/2023_hk_03.jpg', note: 'AIA 摩天轮' },
+            { src: './Love_files/memories/2023_hk_02.jpg', note: '香港街头合影' },
+            { src: './Love_files/memories/2023_hk_03.jpg', note: '猩猩前的合照' },
             { src: './Love_files/memories/2023_hk_04.jpg', note: '金色猩猩' },
             { src: './Love_files/memories/2023_hk_05.jpg', note: '维港夜色' }
         ]
@@ -405,10 +406,16 @@ window.MEMORIES = [
         year: '2023',
         date: '12.31',
         title: '跨年去上海',
-        text: '2023 年最后一天，我们在上海跨年。外滩的灯光、陆家嘴的天际线，还有老房子里你的背影。新的一年，也要和你一起。',
+        text: '2023 年最后一天，我们在上海跨年。白天逛豫园，看老房子、假山池水，外滩的灯亮起来；再进迪士尼，看城堡、在商店里挑玩偶，等到烟花在头顶炸开。新的一年，也要和你一起。',
         photos: [
             { src: './Love_files/memories/2023_shanghai_01.jpg', note: '外滩的夜' },
-            { src: './Love_files/memories/2023_shanghai_02.jpg', note: '老房子的你' }
+            { src: './Love_files/memories/2023_shanghai_02.jpg', note: '老房子的你' },
+            { src: './Love_files/memories/2023_shanghai_03.jpg', note: '豫园里的你' },
+            { src: './Love_files/memories/2023_shanghai_04.jpg', note: '豫园合影' },
+            { src: './Love_files/memories/2023_shanghai_05.jpg', note: '城堡前的你' },
+            { src: './Love_files/memories/2023_shanghai_06.jpg', note: '迪士尼的合照' },
+            { src: './Love_files/memories/2023_shanghai_07.jpg', note: '商店里的朱迪' },
+            { src: './Love_files/memories/2023_shanghai_08.jpg', note: '跨年的烟花' }
         ]
     },
     {
@@ -443,7 +450,9 @@ window.MEMORIES = [
         photos: [
             { src: './Love_files/memories/2025_zhuhai_01.jpg', note: '澳门威尼斯人' },
             { src: './Love_files/memories/2025_zhuhai_02.jpg', note: '圆明新园' },
-            { src: './Love_files/memories/2025_zhuhai_03.jpg', note: '教堂的光' }
+            { src: './Love_files/memories/2025_zhuhai_03.jpg', note: '教堂的光' },
+            { src: './Love_files/memories/2025_zhuhai_04.jpg', note: '妈妈和你' },
+            { src: './Love_files/memories/2025_zhuhai_06.jpg', note: '水法前的我们' }
         ]
     },
     {
@@ -454,7 +463,8 @@ window.MEMORIES = [
         photos: [
             { src: './Love_files/memories/2025_guizhou_01.jpg', note: '黄果树瀑布' },
             { src: './Love_files/memories/2025_guizhou_02.jpg', note: '瀑布前的你' },
-            { src: './Love_files/memories/2025_guizhou_03.jpg', note: '瀑布前的我' }
+            { src: './Love_files/memories/2025_guizhou_03.jpg', note: '瀑布前的我' },
+            { src: './Love_files/memories/2025_guizhou_04.jpg', note: '瀑布前的合照' }
         ]
     },
     {
