@@ -1,245 +1,1314 @@
 <!DOCTYPE html>
-<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-        <title>L&amp;P</title>
-        
-		<meta name="keywords" content=">L&amp;P,小妖精,L爱小妖精" />
-		
-        <link type="text/css" rel="stylesheet" href="./Love_files/default.css">
-        <script type="text/javascript" src="./Love_files/jquery.min.js"></script>
-        <script type="text/javascript" src="./Love_files/jscex.min.js"></script>
-        <script type="text/javascript" src="./Love_files/jscex-parser.js"></script>
-        <script type="text/javascript" src="./Love_files/jscex-jit.js"></script>
-        <script type="text/javascript" src="./Love_files/jscex-builderbase.min.js"></script>
-        <script type="text/javascript" src="./Love_files/jscex-async.min.js"></script>
-        <script type="text/javascript" src="./Love_files/jscex-async-powerpack.min.js"></script>
-        <script type="text/javascript" src="./Love_files/functions.js" charset="utf-8"></script>
-        <script type="text/javascript" src="./Love_files/love.js" charset="utf-8"></script>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="L&P,小妖精,L爱小妖精">
+    <meta name="description" content="世界很大，遇见你真好。">
+    <title>L &amp; P · 遇见你真好</title>
+    <link rel="icon" type="image/svg+xml" href="./心.svg">
+    <link rel="preload" as="image" href="./Love_files/bg.png">
+    <style>
+        :root {
+            --paper: #f7f1e8;
+            --paper-deep: #eee3d5;
+            --ink: #142b3a;
+            --ink-soft: #4a5f6b;
+            --sea: #7aa9b8;
+            --sand: #d8a07a;
+            --rose: #c8797f;
+            --white: #fffdf8;
+            --shadow: 0 24px 70px rgba(20, 43, 58, .14);
+            --radius: 24px;
+            --serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+            --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
 
-    </head>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
 
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
 
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            pointer-events: none;
+            opacity: .16;
+            background-image: radial-gradient(rgba(20, 43, 58, .18) .6px, transparent .6px);
+            background-size: 4px 4px;
+            mix-blend-mode: multiply;
+        }
 
-    <body >
-       <div id="main" >
-            <div id="error">亲，您使用的浏览器无法支持即将显示的内容，请换成谷歌(<a href="http://www.google.cn/chrome/intl/zh-CN/landing_chrome.html?hl=zh-CN&brand=CHMI">Chrome</a>)或者火狐(<a href="http://firefox.com.cn/download/">Firefox</a>)浏览器哟~</div>
-            <div id="wrap">
-               <div id="text">
-                    <div id="code">                 
-                    <span class="say">世界很大，遇见你真好，</span><br/>
-                    <span class="say">爱情最好的样子，</span><br/>
-					<span class="say">不是你有多优秀，我有多美好，</span><br/>
-					<span class="say">而是我们正合适。</span><br/>
-                    <span class="say">喜欢看动漫，喜欢看书，</span><br/>
-					<span class="say">喜欢大汗淋漓的运动，喜欢跋山涉水的户外，</span><br/>
-                    <span class="say">喜欢探讨历史也喜欢研究投资，</span><br/>
-					<span class="say">一起做喜欢的事，享受其中的乐趣。</span><br/>
-					<span class="say">喜欢做饭的我遇上不会做饭的你，</span><br/>
-					<span class="say">爱好文字钻研的你，不懂技能，</span><br/>
-                    <span class="say">喜欢研究技能的我，文字匮乏，</span><br/>
-                    <span class="say">但我们都擅长数据分析，</span><br/>
-                    <span class="say">遇见对的人，不早不晚，此刻最好。</span><br/>
-					<br/>
-                    <span class="say">我期待与你慢慢变老，</span><br/>
-                    <span class="say">等我们老到哪儿也去不了，</span><br/>
-                    <span class="say">还能满载着一生的幸福快乐 ！</span><br/>
-                    <br/>
-                    <span class="say">海虾，情人节快乐!</span><br/>
-                   <br/>
-                    <span class="say"><span class="space"></span> -- Yours, L.</span>
-                    </div>
+        img { display: block; max-width: 100%; }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; }
+
+        .site-header {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 14px 5vw;
+            background: rgba(247, 241, 232, .78);
+            border-bottom: 1px solid rgba(20, 43, 58, .08);
+            backdrop-filter: blur(14px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            letter-spacing: .12em;
+            white-space: nowrap;
+        }
+
+        .brand small {
+            font-family: var(--sans);
+            font-size: .68rem;
+            letter-spacing: .2em;
+            color: var(--ink-soft);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            font-size: .88rem;
+        }
+
+        .nav a {
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 100%;
+            bottom: 0;
+            height: 1px;
+            background: var(--rose);
+            transition: right .3s ease;
+        }
+
+        .nav a:hover::after { right: 0; }
+
+        .audio-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border: 1px solid rgba(20, 43, 58, .18);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--ink);
+            font-size: .82rem;
+            cursor: pointer;
+            transition: background .3s, color .3s, border-color .3s;
+            white-space: nowrap;
+        }
+
+        .audio-btn:hover,
+        .audio-btn.is-playing {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--white);
+        }
+
+        .audio-icon { font-size: 1rem; line-height: 1; }
+
+        .hero {
+            position: relative;
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            color: #fff;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: -3%;
+            z-index: -2;
+            background: url("./Love_files/bg.png") center / cover no-repeat;
+            animation: kenburns 20s ease-in-out infinite alternate;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(180deg, rgba(9, 27, 39, .48), rgba(9, 27, 39, .12) 45%, rgba(9, 27, 39, .74));
+        }
+
+        @keyframes kenburns {
+            from { transform: scale(1); }
+            to { transform: scale(1.08) translate3d(-1%, -1%, 0); }
+        }
+
+        .hero-inner {
+            width: min(920px, 92vw);
+            padding: 132px 0 108px;
+        }
+
+        .eyebrow {
+            margin: 0;
+            font-size: .72rem;
+            letter-spacing: .38em;
+            text-transform: uppercase;
+            opacity: .82;
+        }
+
+        .hero h1 {
+            margin: 20px 0 22px;
+            font-family: var(--serif);
+            font-size: clamp(2.7rem, 7vw, 5.6rem);
+            font-weight: 500;
+            line-height: 1.14;
+            letter-spacing: .08em;
+            text-shadow: 0 12px 38px rgba(0, 0, 0, .28);
+        }
+
+        .hero-lead {
+            width: min(640px, 100%);
+            margin: 0 auto;
+            font-family: var(--serif);
+            font-size: clamp(1rem, 1.8vw, 1.22rem);
+            opacity: .92;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 38px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 26px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: .92rem;
+            letter-spacing: .05em;
+            transition: transform .25s, box-shadow .25s, background .25s, color .25s;
+        }
+
+        .btn:hover { transform: translateY(-2px); }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--ink);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+        }
+
+        .btn-ghost {
+            border-color: rgba(255, 255, 255, .6);
+            color: #fff;
+            background: rgba(255, 255, 255, .08);
+        }
+
+        .btn-ghost:hover { background: rgba(255, 255, 255, .18); }
+
+        .hero-meta {
+            position: absolute;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 18px;
+            border: 1px solid rgba(255, 255, 255, .3);
+            border-radius: 999px;
+            background: rgba(9, 27, 39, .24);
+            backdrop-filter: blur(8px);
+            font-size: .8rem;
+            white-space: nowrap;
+        }
+
+        .hero-meta strong {
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            font-weight: 500;
+        }
+
+        .container {
+            width: min(1120px, 91vw);
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: clamp(80px, 10vw, 140px) 0;
+        }
+
+        .section-head { margin-bottom: 48px; }
+
+        .section-index {
+            margin: 0 0 10px;
+            font-size: .72rem;
+            letter-spacing: .3em;
+            color: var(--sea);
+        }
+
+        .section-head h2 {
+            margin: 0;
+            font-family: var(--serif);
+            font-size: clamp(2rem, 4vw, 3.3rem);
+            font-weight: 500;
+            line-height: 1.35;
+        }
+
+        .section-head p {
+            max-width: 620px;
+            margin: 16px 0 0;
+            color: var(--ink-soft);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .together-strip {
+            padding: clamp(56px, 8vw, 96px) 0 0;
+        }
+
+        .clock-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: center;
+            gap: 14px 34px;
+            padding: 24px 28px;
+            border-radius: 18px;
+            background: var(--ink);
+            color: #fff;
+            box-shadow: var(--shadow);
+        }
+
+        .clock-card .label {
+            width: 100%;
+            text-align: center;
+            font-size: .78rem;
+            letter-spacing: .28em;
+            opacity: .72;
+        }
+
+        .clock-item {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .clock-item strong {
+            font-family: var(--serif);
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 500;
+            line-height: 1;
+        }
+
+        .clock-item span {
+            font-size: .8rem;
+            opacity: .7;
+        }
+
+        .memories {
+            background: linear-gradient(180deg, var(--paper), var(--paper-deep));
+        }
+
+        .year-nav {
+            position: sticky;
+            top: 72px;
+            z-index: 30;
+            display: flex;
+            gap: 6px;
+            margin: 8px 0 40px;
+            padding: 8px;
+            overflow-x: auto;
+            border: 1px solid rgba(20, 43, 58, .08);
+            border-radius: 999px;
+            background: rgba(247, 241, 232, .92);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(20, 43, 58, .08);
+            scrollbar-width: none;
+        }
+
+        .year-nav::-webkit-scrollbar { display: none; }
+
+        .year-nav button {
+            flex: 0 0 auto;
+            padding: 8px 18px;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--ink-soft);
+            font-family: var(--serif);
+            font-size: .92rem;
+            letter-spacing: .08em;
+            cursor: pointer;
+            transition: background .25s, color .25s;
+        }
+
+        .year-nav button:hover,
+        .year-nav button.active {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .timeline {
+            position: relative;
+        }
+
+        .year-group {
+            scroll-margin-top: 148px;
+        }
+
+        .year-group + .year-group { margin-top: clamp(48px, 7vw, 80px); }
+
+        .year-heading {
+            margin: 0 0 26px 48px;
+            font-family: var(--serif);
+            font-size: clamp(2rem, 4.5vw, 3rem);
+            font-weight: 500;
+            line-height: 1;
+            color: var(--ink);
+        }
+
+        .year-line {
+            position: relative;
+        }
+
+        .year-line::before {
+            content: "";
+            position: absolute;
+            left: 11px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--rose), var(--sea), var(--sand));
+            opacity: .55;
+        }
+
+        .memory {
+            position: relative;
+            padding-left: 48px;
+            margin-bottom: clamp(56px, 8vw, 96px);
+        }
+
+        .memory:last-child { margin-bottom: 0; }
+
+        .memory::before {
+            content: "";
+            position: absolute;
+            left: 11px;
+            top: 12px;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--rose);
+            box-shadow: 0 0 0 5px rgba(200, 121, 127, .16);
+        }
+
+        .memory-date {
+            display: inline-block;
+            padding: 5px 16px;
+            margin-bottom: 16px;
+            border-radius: 999px;
+            background: var(--ink);
+            color: #fff;
+            font-family: var(--serif);
+            font-size: .82rem;
+            letter-spacing: .18em;
+        }
+
+        .memory-body {
+            padding: clamp(22px, 3vw, 34px);
+            border: 1px solid rgba(20, 43, 58, .08);
+            border-radius: var(--radius);
+            background: rgba(255, 253, 248, .82);
+            box-shadow: var(--shadow);
+        }
+
+        .memory-photos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            align-items: flex-start;
+        }
+
+        .polaroid {
+            margin: 0;
+            width: min(220px, 46%);
+            padding: 10px 10px 38px;
+            border-radius: 6px;
+            background: #fff;
+            box-shadow: 0 10px 26px rgba(20, 43, 58, .16);
+            transition: transform .4s ease, box-shadow .4s ease;
+        }
+
+        .polaroid:only-child { width: min(280px, 72%); }
+
+        .polaroid:nth-child(3n+1) { transform: rotate(-2.5deg); }
+        .polaroid:nth-child(3n+2) { transform: rotate(2deg); }
+        .polaroid:nth-child(3n+3) { transform: rotate(-1deg); }
+
+        .polaroid:hover {
+            transform: rotate(0deg) translateY(-6px);
+            box-shadow: 0 18px 38px rgba(20, 43, 58, .22);
+        }
+
+        .polaroid img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 2px;
+            background: var(--paper-deep);
+        }
+
+        .polaroid figcaption {
+            padding-top: 10px;
+            text-align: center;
+            font-family: var(--serif);
+            font-size: .86rem;
+            letter-spacing: .08em;
+            color: var(--ink-soft);
+        }
+
+        .memory-text { margin-top: 20px; }
+
+        .memory-text h3 {
+            margin: 0 0 8px;
+            font-family: var(--serif);
+            font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+            font-weight: 500;
+        }
+
+        .memory-text p {
+            margin: 0;
+            max-width: 640px;
+            color: var(--ink-soft);
+        }
+
+        .letter-section {
+            background: linear-gradient(180deg, var(--paper-deep), var(--paper));
+        }
+
+        .letter {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: clamp(28px, 5vw, 56px);
+            border: 1px solid rgba(20, 43, 58, .1);
+            border-radius: var(--radius);
+            background: rgba(255, 253, 248, .9);
+            box-shadow: var(--shadow);
+        }
+
+        .letter p {
+            margin: 0 0 14px;
+            font-family: var(--serif);
+            font-size: clamp(1rem, 1.6vw, 1.18rem);
+            line-height: 2;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity .7s ease, transform .7s ease;
+            transition-delay: var(--d, 0ms);
+        }
+
+        .letter.is-visible p {
+            opacity: 1;
+            transform: none;
+        }
+
+        .signature {
+            margin-top: 26px !important;
+            text-align: right;
+            color: var(--rose);
+        }
+
+        .ending {
+            position: relative;
+            padding: clamp(90px, 12vw, 160px) 0;
+            overflow: hidden;
+            background: var(--ink);
+            color: #fff;
+            text-align: center;
+        }
+
+        .ending::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 18% 24%, rgba(200, 121, 127, .26), transparent 42%),
+                radial-gradient(circle at 82% 72%, rgba(122, 169, 184, .22), transparent 46%);
+        }
+
+        .ending .container { position: relative; }
+
+        .ending h2 {
+            margin: 0 0 20px;
+            font-family: var(--serif);
+            font-size: clamp(2rem, 4.6vw, 3.6rem);
+            font-weight: 500;
+        }
+
+        .ending p {
+            max-width: 560px;
+            margin: 0 auto 34px;
+            opacity: .78;
+        }
+
+        .btn-rose {
+            background: var(--rose);
+            color: #fff;
+            box-shadow: 0 16px 36px rgba(200, 121, 127, .28);
+        }
+
+        .btn-rose:hover { background: #d28b90; }
+
+        .site-footer {
+            padding: 24px 5vw 32px;
+            background: var(--ink);
+            color: rgba(255, 255, 255, .5);
+            font-size: .76rem;
+            text-align: center;
+        }
+
+        .tree-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(8, 20, 28, .84);
+            backdrop-filter: blur(10px);
+        }
+
+        .tree-modal.is-open { display: flex; }
+
+        .tree-stage {
+            position: relative;
+            width: min(1100px, 96vw);
+            max-width: min(1100px, calc((100svh - 56px) / 0.61818));
+            aspect-ratio: 1100 / 680;
+            padding: 12px;
+            border-radius: 20px;
+            background: var(--white);
+            box-shadow: 0 30px 100px rgba(0, 0, 0, .42);
+        }
+
+        #treeCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            background: var(--white);
+        }
+
+        .tree-close {
+            position: absolute;
+            top: -14px;
+            right: -14px;
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--white);
+            color: var(--ink);
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        }
+
+        .tree-hint {
+            position: absolute;
+            left: 50%;
+            bottom: 22px;
+            transform: translateX(-50%);
+            margin: 0;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 253, 248, .88);
+            color: var(--ink-soft);
+            font-size: .8rem;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .hand { cursor: pointer; }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            pointer-events: none;
+        }
+
+        .lightbox.is-open { pointer-events: auto; }
+
+        .lightbox-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(8, 20, 28, .5);
+            opacity: 0;
+            transition: opacity .25s ease;
+        }
+
+        .lightbox.is-open .lightbox-backdrop { opacity: 1; }
+
+        .lightbox-img {
+            position: fixed;
+            z-index: 1;
+            border-radius: 10px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+            object-fit: cover;
+            cursor: zoom-out;
+            opacity: 0;
+            transform: scale(.92);
+            transition: opacity .2s ease, transform .2s ease;
+        }
+
+        .lightbox.is-open .lightbox-img {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .lightbox-caption,
+        .lightbox-close,
+        .lightbox-nav {
+            opacity: 0;
+            transition: opacity .2s ease;
+        }
+
+        .lightbox.is-open .lightbox-caption,
+        .lightbox.is-open .lightbox-close,
+        .lightbox.is-open .lightbox-nav {
+            opacity: 1;
+        }
+
+        .lightbox-caption {
+            position: fixed;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            z-index: 2;
+            margin: 0;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(255, 253, 248, .92);
+            color: var(--ink);
+            font-family: var(--serif);
+            font-size: .9rem;
+            letter-spacing: .06em;
+            white-space: nowrap;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 18px;
+            right: 22px;
+            z-index: 2;
+            width: 44px;
+            height: 44px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(8, 20, 28, .5);
+            color: #fff;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .lightbox-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            width: 48px;
+            height: 48px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(8, 20, 28, .5);
+            color: #fff;
+            font-size: 1.8rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .lightbox-prev { left: 16px; }
+        .lightbox-next { right: 16px; }
+
+        @media (max-width: 860px) {
+            .nav { display: none; }
+        }
+
+        @media (max-width: 560px) {
+            .site-header { padding: 12px 5vw; }
+            .brand small { display: none; }
+            .audio-btn .label { display: none; }
+            .hero-inner { padding-top: 116px; }
+            .hero-actions { flex-direction: column; align-items: stretch; }
+            .hero-meta { bottom: 20px; }
+            .clock-card { padding: 22px 18px; gap: 10px 22px; }
+            .memory { padding-left: 40px; }
+            .tree-stage { padding: 6px; }
+            .tree-hint { bottom: 12px; font-size: .7rem; }
+            .tree-close { top: -10px; right: -10px; width: 36px; height: 36px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">杰 &amp; 海虾 <small>FOREVER</small></div>
+        <nav class="nav" aria-label="页面导航">
+            <a href="#memories">回忆</a>
+            <a href="#ending">此刻</a>
+        </nav>
+        <button class="audio-btn" id="audioBtn" type="button" aria-pressed="false">
+            <span class="audio-icon" aria-hidden="true">♪</span>
+            <span class="label">播放我们的歌</span>
+        </button>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-inner">
+                <p class="eyebrow">2018 · 06 · 29</p>
+                <h1>世界很大，遇见你真好</h1>
+                <p class="hero-lead">爱情最好的样子，不是你有多优秀，我有多美好，而是我们正合适。</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#memories">看我们的回忆</a>
+                    <button class="btn btn-ghost" type="button" data-open-tree>给老婆一颗心</button>
                 </div>
-                <div id="clock-box">
-                    L 与 海虾 在一起的
-                        <div id="clock"></div>
-                </div>
-                <canvas id="canvas" width="1100" height="680"></canvas>
             </div>
-            <audio src="./Love_files/love.mp3" autoplay="autoplay"></audio>
-        </div> 
-    
+            <div class="hero-meta">杰 与 海虾 在一起 <strong id="heroTogether">0年0月0天</strong></div>
+        </section>
 
+        <section class="together-strip" id="story">
+            <div class="container">
+                <div class="clock-card reveal" aria-label="在一起的时间">
+                    <span class="label">杰 与 海虾 在一起</span>
+                    <span class="clock-item"><strong id="clockYears">0</strong><span>年</span></span>
+                    <span class="clock-item"><strong id="clockMonths">0</strong><span>个月</span></span>
+                    <span class="clock-item"><strong id="clockDays">0</strong><span>天</span></span>
+                    <span class="clock-item"><strong id="clockHours">00</strong><span>小时</span></span>
+                    <span class="clock-item"><strong id="clockMinutes">00</strong><span>分钟</span></span>
+                    <span class="clock-item"><strong id="clockSeconds">00</strong><span>秒</span></span>
+                </div>
+            </div>
+        </section>
 
-    <script type="text/javascript">
-    (function(){
-        // 切换背景图
-        // window.timeInterval = 2000;
-        // window.curIndex = 0;
-        // window.arr = new Array();
-        // window.arr.push("./Love_files/bg.png");
-        // window.arr.push("./Love_files/bg2.jpeg");
-        // window.arr.push("./Love_files/bg3.jpeg");
-        // window.arr.push("./Love_files/bg4.jpeg");
-        // $('head').append("<style>body::before{background:transparent url(" + window.arr[ window.curIndex ] + ") center center no-repeat;}</style>");
-        // window.changeImg = function(){
-        //     window.curIndex = (window.curIndex+1) % window.arr.length;
-        //     $('head').append("<style>body::before{background:transparent url(" + window.arr[ window.curIndex ] + ") center center no-repeat;}</style>");
-        //     $("body").animate({ backgroundColor:color},1000);
+        <section class="section memories" id="memories">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="section-index">01 / MEMORIES</p>
+                    <h2>把日子，串成回忆</h2>
+                    <p>每一个瞬间，都值得被好好收藏。</p>
+                </div>
+                <nav class="year-nav" id="yearNav" aria-label="按年份跳转"></nav>
+                <div class="timeline" id="timeline"></div>
+            </div>
+        </section>
 
-        // };
-        // setInterval(window.changeImg, window.timeInterval);
+        <section class="section letter-section" id="letter">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="section-index">02 / A LETTER</p>
+                    <h2>写给你的一封信</h2>
+                    <p>有些话，慢慢读给你听。</p>
+                </div>
+                <article class="letter reveal">
+                    <p style="--d: 60ms">世界很大，遇见你真好，</p>
+                    <p style="--d: 130ms">爱情最好的样子，</p>
+                    <p style="--d: 200ms">不是你有多优秀，我有多美好，</p>
+                    <p style="--d: 270ms">而是我们正合适。</p>
+                    <p style="--d: 340ms">喜欢看动漫，喜欢看书，</p>
+                    <p style="--d: 410ms">喜欢大汗淋漓的运动，喜欢跋山涉水的户外，</p>
+                    <p style="--d: 480ms">喜欢探讨历史也喜欢研究投资，</p>
+                    <p style="--d: 550ms">一起做喜欢的事，享受其中的乐趣。</p>
+                    <p style="--d: 620ms">喜欢做饭的我遇上不会做饭的你，</p>
+                    <p style="--d: 690ms">爱好文字钻研的你，不懂技能，</p>
+                    <p style="--d: 760ms">喜欢研究技能的我，文字匮乏，</p>
+                    <p style="--d: 830ms">但我们都擅长数据分析，</p>
+                    <p style="--d: 900ms">遇见对的人，不早不晚，此刻最好。</p>
+                    <p style="--d: 970ms">我期待与你慢慢变老，</p>
+                    <p style="--d: 1040ms">等我们老到哪儿也去不了，</p>
+                    <p style="--d: 1110ms">还能满载着一生的幸福快乐！</p>
+                    <p style="--d: 1180ms">老婆，快乐每一天！</p>
+                    <p class="signature" style="--d: 1260ms">— Yours, 杰.</p>
+                </article>
+            </div>
+        </section>
 
-         $('head').append("<style>body::before{background:transparent url(./Love_files/bg.png) center center no-repeat;}</style>");
+        <section class="ending" id="ending">
+            <div class="container reveal">
+                <p class="eyebrow">03 / FOREVER</p>
+                <h2>最后，送你一颗心</h2>
+                <p>点开它，看我们一起慢慢长大。</p>
+                <button class="btn btn-rose" type="button" data-open-tree>给海虾一颗心</button>
+            </div>
+        </section>
+    </main>
 
-        var canvas = $('#canvas');
+    <footer class="site-footer">Made for 海虾 · Yours, 杰.</footer>
 
-        if (!canvas[0].getContext) {
-            $("#error").show();
-            return false;
-        }
+    <audio id="bgm" src="./Love_files/love.mp3" loop preload="none"></audio>
 
-        var width = canvas.width();
-        var height = canvas.height();
-        
-        canvas.attr("width", width);
-        canvas.attr("height", height);
+    <div class="tree-modal" id="treeModal" role="dialog" aria-modal="true" aria-label="心形树动画" aria-hidden="true">
+        <div class="tree-stage">
+            <button class="tree-close" id="treeClose" type="button" aria-label="关闭动画">×</button>
+            <canvas id="treeCanvas" width="1100" height="680"></canvas>
+            <p class="tree-hint" id="treeHint">等它落下来，点一下那颗心</p>
+        </div>
+    </div>
 
-        var opts = {
-            seed: {
-                x: width / 2 - 20,
-                color: "rgb(190, 26, 37)",
-                scale: 2
-            },
-            branch: [
-                [535, 680, 570, 250, 500, 200, 30, 100, [
-                    [540, 500, 455, 417, 340, 400, 13, 100, [
-                        [450, 435, 434, 430, 394, 395, 2, 40]
-                    ]],
-                    [550, 445, 600, 356, 680, 345, 12, 100, [
-                        [578, 400, 648, 409, 661, 426, 3, 80]
-                    ]],
-                    [539, 281, 537, 248, 534, 217, 3, 40],
-                    [546, 397, 413, 247, 328, 244, 9, 80, [
-                        [427, 286, 383, 253, 371, 205, 2, 40],
-                        [498, 345, 435, 315, 395, 330, 4, 60]
-                    ]],
-                    [546, 357, 608, 252, 678, 221, 6, 100, [
-                        [590, 293, 646, 277, 648, 271, 2, 80]
-                    ]]
-                ]] 
-            ],
-            bloom: {
-                num: 700,
-                width: 1080,
-                height: 650,
-            },
-            footer: {
-                width: 1200,
-                height: 5,
-                speed: 10,
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+        <button class="lightbox-close" type="button" aria-label="关闭">×</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="上一张">‹</button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="下一张">›</button>
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+
+    <script src="./memories.js"></script>
+    <script src="./Love_files/love.js"></script>
+    <script>
+        (() => {
+            const $ = (selector, root = document) => root.querySelector(selector);
+            const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+            const pad = (number) => String(number).padStart(2, '0');
+
+            // 回忆数据在 ./memories.js（window.MEMORIES），单独维护
+
+            const memoryHTML = (m) => `
+                <article class="memory reveal">
+                    <div class="memory-date">${m.date}</div>
+                    <div class="memory-body">
+                        <div class="memory-photos">${m.photos.map((p) => `
+                            <figure class="polaroid">
+                                <img src="${p.src}" alt="${p.note}" loading="lazy">
+                                <figcaption>${p.note}</figcaption>
+                            </figure>`).join('')}
+                        </div>
+                        <div class="memory-text">
+                            <h3>${m.title}</h3>
+                            <p>${m.text}</p>
+                        </div>
+                    </div>
+                </article>
+            `;
+
+            // 按年份分组（保持首次出现顺序）
+            const yearGroups = new Map();
+            (window.MEMORIES || []).forEach((m) => {
+                if (!yearGroups.has(m.year)) yearGroups.set(m.year, []);
+                yearGroups.get(m.year).push(m);
+            });
+            const years = Array.from(yearGroups.keys());
+
+            $('#yearNav').innerHTML = years.map((y) =>
+                `<button type="button" data-year="${y}">${y}</button>`
+            ).join('');
+
+            $('#timeline').innerHTML = years.map((y) => `
+                <div class="year-group" data-year="${y}" id="year-${y}">
+                    <div class="year-heading">${y}</div>
+                    <div class="year-line">${yearGroups.get(y).map(memoryHTML).join('')}</div>
+                </div>
+            `).join('');
+
+            // 年份导航：点击跳转 + 滚动高亮
+            const yearNavButtons = $$('.year-nav button');
+            const yearGroupEls = $$('.year-group');
+
+            yearNavButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const target = document.getElementById('year-' + btn.dataset.year);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+
+            const highlightYear = () => {
+                let current = yearGroupEls[0];
+                yearGroupEls.forEach((g) => {
+                    if (g.getBoundingClientRect().top <= 160) current = g;
+                });
+                if (!current) return;
+                yearNavButtons.forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.year === current.dataset.year);
+                });
+            };
+
+            window.addEventListener('scroll', highlightYear, { passive: true });
+            highlightYear();
+
+            const revealTargets = $$('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    });
+                }, { threshold: .16 });
+                revealTargets.forEach((target) => observer.observe(target));
+            } else {
+                revealTargets.forEach((target) => target.classList.add('is-visible'));
             }
-        }
 
-        var tree = new Tree(canvas[0], width, height, opts);
-        var seed = tree.seed;
-        var foot = tree.footer;
-        var hold = 1;
+            const together = new Date(2018, 6, 29, 0, 0, 0);
+            const heroTogether = $('#heroTogether');
+            const clockYears = $('#clockYears');
+            const clockMonths = $('#clockMonths');
+            const clockDays = $('#clockDays');
+            const clockHours = $('#clockHours');
+            const clockMinutes = $('#clockMinutes');
+            const clockSeconds = $('#clockSeconds');
 
-        canvas.click(function(e) {
-            var offset = canvas.offset(), x, y;
-            x = e.pageX - offset.left;
-            y = e.pageY - offset.top;
-            if (seed.hover(x, y)) {
-                hold = 0; 
-                canvas.unbind("click");
-                canvas.unbind("mousemove");
-                canvas.removeClass('hand');
+            // 把“在一起”的总时长按日历拆成 年/月/日（天数字太大时不再只显示总天数）
+            function elapsedYM(start) {
+                const now = new Date();
+                let years = now.getFullYear() - start.getFullYear();
+                let months = now.getMonth() - start.getMonth();
+                let days = now.getDate() - start.getDate();
+                if (days < 0) {
+                    months -= 1;
+                    days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+                }
+                if (months < 0) {
+                    years -= 1;
+                    months += 12;
+                }
+                return { years, months, days };
             }
-        }).mousemove(function(e){
-            var offset = canvas.offset(), x, y;
-            x = e.pageX - offset.left;
-            y = e.pageY - offset.top;
-            canvas.toggleClass('hand', seed.hover(x, y));
-        });
 
-        var seedAnimate = eval(Jscex.compile("async", function () {
-            seed.draw();
-            while (hold) {
-                $await(Jscex.Async.sleep(10));
+            function updateClock() {
+                const diff = Math.max(0, Date.now() - together.getTime());
+                const { years, months, days } = elapsedYM(together);
+                const hours = Math.floor((diff % 86400000) / 3600000);
+                const minutes = Math.floor((diff % 3600000) / 60000);
+                const seconds = Math.floor((diff % 60000) / 1000);
+
+                heroTogether.textContent = `${years}年${months}月${days}天`;
+                clockYears.textContent = years;
+                clockMonths.textContent = months;
+                clockDays.textContent = days;
+                clockHours.textContent = pad(hours);
+                clockMinutes.textContent = pad(minutes);
+                clockSeconds.textContent = pad(seconds);
             }
-            while (seed.canScale()) {
-                seed.scale(0.95);
-                $await(Jscex.Async.sleep(10));
+
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            const audio = $('#bgm');
+            const audioBtn = $('#audioBtn');
+            const audioLabel = $('.label', audioBtn);
+
+            function syncAudioButton() {
+                const playing = !audio.paused;
+                audioBtn.classList.toggle('is-playing', playing);
+                audioBtn.setAttribute('aria-pressed', String(playing));
+                audioLabel.textContent = playing ? '暂停我们的歌' : '播放我们的歌';
             }
-            while (seed.canMove()) {
-                seed.move(0, 2);
-                foot.draw();
-                $await(Jscex.Async.sleep(10));
+
+            audioBtn.addEventListener('click', async () => {
+                try {
+                    if (audio.paused) {
+                        await audio.play();
+                    } else {
+                        audio.pause();
+                    }
+                } catch (error) {
+                    audioLabel.textContent = '浏览器不允许播放';
+                    setTimeout(syncAudioButton, 1800);
+                }
+            });
+            audio.addEventListener('play', syncAudioButton);
+            audio.addEventListener('pause', syncAudioButton);
+
+            const modal = $('#treeModal');
+            const canvas = $('#treeCanvas');
+            const closeBtn = $('#treeClose');
+            const hint = $('#treeHint');
+            let lastFocused = null;
+            let treeRunId = 0;
+            let clickHandler = null;
+            let moveHandler = null;
+
+            function openTree() {
+                lastFocused = document.activeElement;
+                modal.classList.add('is-open');
+                modal.setAttribute('aria-hidden', 'false');
+                closeBtn.focus();
+                startTree();
             }
-        }));
 
-        var growAnimate = eval(Jscex.compile("async", function () {
-            do {
-                tree.grow();
-                $await(Jscex.Async.sleep(10));
-            } while (tree.canGrow());
-        }));
-
-        var flowAnimate = eval(Jscex.compile("async", function () {
-            do {
-                tree.flower(2);
-                $await(Jscex.Async.sleep(10));
-            } while (tree.canFlower());
-        }));
-
-        var moveAnimate = eval(Jscex.compile("async", function () {
-            tree.snapshot("p1", 240, 0, 610, 680);
-            while (tree.move("p1", 500, 0)) {
-                foot.draw();
-                $await(Jscex.Async.sleep(10));
+            function closeTree() {
+                treeRunId += 1;
+                modal.classList.remove('is-open');
+                modal.setAttribute('aria-hidden', 'true');
+                if (lastFocused) lastFocused.focus();
             }
-            foot.draw();
-            tree.snapshot("p2", 500, 0, 610, 680);
 
-            // 会有闪烁不得意这样做, (＞﹏＜)
-            canvas.parent().css("background", "url(" + tree.toDataURL('image/png') + ")");
-            canvas.css("background", "#ffe");
-            $await(Jscex.Async.sleep(300));
-            canvas.css("background", "none");
-        }));
+            function startTree() {
+                const runId = ++treeRunId;
 
-        var jumpAnimate = eval(Jscex.compile("async", function () {
-            var ctx = tree.ctx;
-            while (true) {
-                tree.ctx.clearRect(0, 0, width, height);
-                tree.jump();
-                foot.draw();
-                $await(Jscex.Async.sleep(25));
+                if (clickHandler) canvas.removeEventListener('click', clickHandler);
+                if (moveHandler) canvas.removeEventListener('mousemove', moveHandler);
+
+                if (typeof Tree !== 'function') {
+                    hint.textContent = '动画脚本未加载';
+                    return;
+                }
+
+                const ctx = canvas.getContext('2d');
+                const width = 1100;
+                const height = 680;
+                canvas.style.background = '';
+                ctx.clearRect(0, 0, width, height);
+
+                const opts = {
+                    seed: { x: width / 2 - 20, color: '#c8797f', scale: 2 },
+                    branch: [
+                        [535, 680, 570, 250, 500, 200, 30, 100, [
+                            [540, 500, 455, 417, 340, 400, 13, 100, [
+                                [450, 435, 434, 430, 394, 395, 2, 40]
+                            ]],
+                            [550, 445, 600, 356, 680, 345, 12, 100, [
+                                [578, 400, 648, 409, 661, 426, 3, 80]
+                            ]],
+                            [539, 281, 537, 248, 534, 217, 3, 40],
+                            [546, 397, 413, 247, 328, 244, 9, 80, [
+                                [427, 286, 383, 253, 371, 205, 2, 40],
+                                [498, 345, 435, 315, 395, 330, 4, 60]
+                            ]],
+                            [546, 357, 608, 252, 678, 221, 6, 100, [
+                                [590, 293, 646, 277, 648, 271, 2, 80]
+                            ]]
+                        ]]
+                    ],
+                    bloom: { num: 700, width: 1080, height: 650 },
+                    footer: { width: 1200, height: 5, speed: 10 }
+                };
+
+                const tree = new Tree(canvas, width, height, opts);
+
+                const seed = tree.seed;
+                const foot = tree.footer;
+                let hold = true;
+                hint.textContent = '等它落下来，点一下那颗心';
+
+                function toCanvasPoint(event) {
+                    const rect = canvas.getBoundingClientRect();
+                    return {
+                        x: (event.clientX - rect.left) * (canvas.width / rect.width),
+                        y: (event.clientY - rect.top) * (canvas.height / rect.height)
+                    };
+                }
+
+                moveHandler = (event) => {
+                    const point = toCanvasPoint(event);
+                    canvas.classList.toggle('hand', seed.hover(point.x, point.y));
+                };
+
+                clickHandler = (event) => {
+                    if (!hold) return;
+                    const point = toCanvasPoint(event);
+                    if (!seed.hover(point.x, point.y)) return;
+                    hold = false;
+                    canvas.classList.remove('hand');
+                    canvas.removeEventListener('click', clickHandler);
+                    canvas.removeEventListener('mousemove', moveHandler);
+                    hint.textContent = '我们的故事，还在继续';
+                };
+
+                canvas.addEventListener('mousemove', moveHandler);
+                canvas.addEventListener('click', clickHandler);
+                seed.draw();
+
+                const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+                (async () => {
+                    while (hold && runId === treeRunId) await sleep(16);
+
+                    while (seed.canScale() && runId === treeRunId) {
+                        seed.scale(.95);
+                        foot.draw();
+                        await sleep(12);
+                    }
+
+                    while (seed.canMove() && runId === treeRunId) {
+                        seed.move(0, 2);
+                        foot.draw();
+                        await sleep(12);
+                    }
+
+                    while (tree.canGrow() && runId === treeRunId) {
+                        tree.grow();
+                        foot.draw();
+                        await sleep(12);
+                    }
+
+                    do {
+                        tree.flower(2);
+                        await sleep(12);
+                    } while (tree.canFlower() && runId === treeRunId);
+
+                    // 把完整树（含树叶）拷到离屏层，飘落阶段每帧重绘，避免整屏清空丢树
+                    const treeLayer = document.createElement('canvas');
+                    treeLayer.width = width;
+                    treeLayer.height = height;
+                    treeLayer.getContext('2d').drawImage(canvas, 0, 0);
+
+                    hint.textContent = '海虾，情人节快乐！';
+
+                    let frames = 0;
+                    while (runId === treeRunId && frames < 1800) {
+                        ctx.clearRect(0, 0, width, height);
+                        ctx.drawImage(treeLayer, 0, 0);
+                        tree.jump();
+                        foot.draw();
+                        await sleep(28);
+                        frames += 1;
+                    }
+                })();
             }
-        }));
 
-        var textAnimate = eval(Jscex.compile("async", function () {
-            var together = new Date();
-            together.setFullYear(2018, 06, 29);
-            together.setHours(0);
-            together.setMinutes(0);
-            together.setSeconds(0);
-            together.setMilliseconds(0);
-			
-            $("#code").show().typewriter();
-            $("#clock-box").fadeIn(500);
-            while (true) {
-                timeElapse(together);
-                $await(Jscex.Async.sleep(1000));
-            }
-        }));
+            $$('[data-open-tree]').forEach((button) => button.addEventListener('click', openTree));
+            closeBtn.addEventListener('click', closeTree);
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) closeTree();
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && modal.classList.contains('is-open')) closeTree();
+            });
 
-        var runAsync = eval(Jscex.compile("async", function () {
-            $await(seedAnimate());
-            $await(growAnimate());
-            $await(flowAnimate());
-            $await(moveAnimate());
+            // 灯箱：点击拍立得照片在原位放大，支持上/下一张
+            const lightbox = $('#lightbox');
+            const lightboxImg = $('#lightboxImg');
+            const lightboxCaption = $('#lightboxCaption');
+            const lightboxCloseBtn = $('.lightbox-close');
+            const lightboxPrev = $('#lightboxPrev');
+            const lightboxNext = $('#lightboxNext');
+            const lightboxBackdrop = $('#lightboxBackdrop');
 
-            textAnimate().start();
+            const allPhotos = (window.MEMORIES || []).flatMap((m) =>
+                m.photos.map((p) => ({ src: p.src, note: p.note }))
+            );
 
-            $await(jumpAnimate());
-        }));
+            let lightboxIndex = 0;
 
-        runAsync().start();
-    })();
+            const placeLightbox = (nw, nh) => {
+                let w = Math.min(760, window.innerWidth * 0.84);
+                let h = w * (nh / nw);
+                const maxH = window.innerHeight * 0.7;
+                if (h > maxH) {
+                    h = maxH;
+                    w = h * (nw / nh);
+                }
+                lightboxImg.style.width = w + 'px';
+                lightboxImg.style.height = h + 'px';
+                lightboxImg.style.left = ((window.innerWidth - w) / 2) + 'px';
+                lightboxImg.style.top = ((window.innerHeight - h) / 2) + 'px';
+            };
+
+            const renderLightboxPhoto = (reposition) => {
+                const photo = allPhotos[lightboxIndex];
+                lightboxImg.src = photo.src;
+                lightboxImg.alt = photo.note || '';
+                lightboxCaption.textContent = photo.note || '';
+                if (reposition) {
+                    lightboxImg.onload = () => placeLightbox(lightboxImg.naturalWidth, lightboxImg.naturalHeight);
+                }
+            };
+
+            const openLightbox = (index, nw, nh) => {
+                lightboxIndex = index;
+                lightboxImg.onload = null;
+                renderLightboxPhoto(false);
+                placeLightbox(nw, nh);
+                lightbox.classList.add('is-open');
+                lightbox.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeLightbox = () => {
+                lightbox.classList.remove('is-open');
+                lightbox.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                lightboxImg.src = '';
+            };
+
+            const stepLightbox = (delta) => {
+                lightboxIndex = (lightboxIndex + delta + allPhotos.length) % allPhotos.length;
+                renderLightboxPhoto(true);
+            };
+
+            $('#timeline').addEventListener('click', (event) => {
+                const img = event.target.closest('.polaroid img');
+                if (!img) return;
+                const src = img.getAttribute('src');
+                const index = Math.max(0, allPhotos.findIndex((p) => p.src === src));
+                openLightbox(index, img.naturalWidth || 1200, img.naturalHeight || 800);
+            });
+
+            lightboxCloseBtn.addEventListener('click', closeLightbox);
+            lightboxBackdrop.addEventListener('click', closeLightbox);
+            lightboxImg.addEventListener('click', closeLightbox);
+            lightboxPrev.addEventListener('click', () => stepLightbox(-1));
+            lightboxNext.addEventListener('click', () => stepLightbox(1));
+            document.addEventListener('keydown', (event) => {
+                if (!lightbox.classList.contains('is-open')) return;
+                if (event.key === 'Escape') closeLightbox();
+                else if (event.key === 'ArrowLeft') stepLightbox(-1);
+                else if (event.key === 'ArrowRight') stepLightbox(1);
+            });
+        })();
     </script>
-
-
-
-</body></html>
+</body>
+</html>
